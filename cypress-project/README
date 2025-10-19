@@ -1,0 +1,26 @@
+# Testes de API - DummyJSON
+
+---
+
+## Casos de Teste
+
+### Produtos
+- ✅ Retorna lista de produtos.
+- ✅ Retorna apenas 5 produtos com `limit=5`.
+- ✅ Cada produto possui os campos esperados.
+
+### Usuários
+- ✅ Retorna lista de usuários.
+- ✅ Retorna usuário válido por ID.
+- ✅ Retorna erro (404) ao buscar ID inexistente.
+
+---
+
+## Resultados / Comportamentos Observados
+- API responde rápido e consistente.
+- IDs inválidos retornam erro corretamente (404).
+- Nenhum campo ausente nos produtos e usuários.
+
+---
+
+## Conclusão
