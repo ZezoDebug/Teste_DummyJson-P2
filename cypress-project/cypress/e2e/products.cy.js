@@ -34,6 +34,63 @@ describe('API DummyJSON - Produtos', () => {
     });
   });
 
+  it('Deve adicionar um produto com dados válidos', () => {
+    cy.request('POST', `${baseUrl}/add`, {
+      title: 'Novo Produto',
+      description: 'Descrição do novo produto',
+      price: 99.99,
+      discountPercentage: 10,
+      rating: 4.5,
+      stock: 50,
+      brand: 'Marca Teste',
+      category: 'Categoria Teste',
+      thumbnail: 'https://example.com/thumbnail.jpg',
+      images: ['https://example.com/image1.jpg']
+    }).then((response) => {
+      expect(response.status).to.eq(200);
+      expect(response.body).to.have.property('id');
+      expect(response.body).to.have.property('title', 'Novo Produto');
+      expect(response.body).to.have.property('price', 99.99);
+    });
+  });
+
+  it('Deve retornar erro ao adicionar produto com dados inválidos', () => {
+    cy.request({
+      method: 'POST',
+      url: `${baseUrl}/add`,
+      body: {
+        title: '',
+        price: 'invalid'
+      },
+      failOnStatusCode: false,
+    }).then((response) => {
+      expect(response.status).to.eq(400);
+    });
+  });
+
+  it('Deve atualizar um produto existente', () => {
+    cy.request('PUT', `${baseUrl}/1`, {
+      title: 'Produto Atualizado'
+    }).then((response) => {
+      expect(response.status).to.eq(200);
+      expect(response.body).to.have.property('id', 1);
+      expect(response.body).to.have.property('title', 'Produto Atualizado');
+    });
+  });
+
+  it('Deve retornar erro ao atualizar produto com campo inválido', () => {
+    cy.request({
+      method: 'PUT',
+      url: `${baseUrl}/1`,
+      body: {
+        price: 'invalid_price'
+      },
+      failOnStatusCode: false,
+    }).then((response) => {
+      expect(response.status).to.eq(400);
+    });
+  });
+
   it('Deve deletar um produto existente e retornar resposta plausível', () => {
     cy.request('DELETE', `${baseUrl}/1`).then((response) => {
       expect(response.status).to.eq(200);
